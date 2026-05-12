@@ -1,17 +1,51 @@
+using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
+using Practice.Api.Data;
+using Practice.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var connectionString = builder.Configuration.GetConnectionString("Default") ?? "Data Source=practice.db";
+builder.Services.AddDbContext<PracticeDbContext>(options => options.UseSqlite(connectionString));
+
+builder.Services.AddScoped<IPolicyholderService, PolicyholderService>();
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+
+builder.Services.AddCors(o =>
+{
+    o.AddPolicy(
+        "DevCors",
+        p => p.WithOrigins("http://localhost:5173", "https://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+    app.UseCors("DevCors");
+}
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<PracticeDbContext>();
+    await db.Database.MigrateAsync();
+    await DbSeeder.SeedAsync(db);
+}
+
 app.Run();
+
+public partial class Program { }

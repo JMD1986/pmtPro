@@ -12,7 +12,15 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var connectionString = builder.Configuration.GetConnectionString("Default") ?? "Data Source=practice.db";
-builder.Services.AddDbContext<PracticeDbContext>(options => options.UseSqlite(connectionString));
+if (builder.Environment.EnvironmentName == "Testing")
+{
+    builder.Services.AddDbContext<PracticeDbContext>(options =>
+        options.UseInMemoryDatabase(Guid.NewGuid().ToString()));
+}
+else
+{
+    builder.Services.AddDbContext<PracticeDbContext>(options => options.UseSqlite(connectionString));
+}
 
 builder.Services.AddScoped<IPolicyholderService, PolicyholderService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
@@ -42,7 +50,8 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<PracticeDbContext>();
-    if (db.Database.IsRelational())
+    var providerName = db.Database.ProviderName ?? string.Empty;
+    if (providerName.Contains("Sqlite", StringComparison.Ordinal))
         await db.Database.MigrateAsync();
     else
         await db.Database.EnsureCreatedAsync();

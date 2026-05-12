@@ -148,3 +148,4 @@ C:\Users\Owner\Coding\ePayPolicy\src\Practice.Api\obj\Debug\net10.0\refint\Pract
 C:\Users\Owner\Coding\ePayPolicy\src\Practice.Api\obj\Debug\net10.0\Practice.Api.pdb
 C:\Users\Owner\Coding\ePayPolicy\src\Practice.Api\obj\Debug\net10.0\Practice.Api.genruntimeconfig.cache
 C:\Users\Owner\Coding\ePayPolicy\src\Practice.Api\obj\Debug\net10.0\ref\Practice.Api.dll
+C:\Users\Owner\Coding\ePayPolicy\src\Practice.Api\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.InMemory.dll

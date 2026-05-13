@@ -29,19 +29,8 @@ public class PaymentsController(IPaymentService payments) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<PaymentDto>> Create([FromBody] CreatePaymentRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            var created = await payments.CreateAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
-        }
-        catch (ArgumentOutOfRangeException ex)
-        {
-            return BadRequest(ex.Message);
-        }
-        catch (InvalidOperationException ex)
-        {
-            return NotFound(ex.Message);
-        }
+        var created = await payments.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
     [HttpPatch("{id:guid}/status")]
@@ -50,14 +39,7 @@ public class PaymentsController(IPaymentService payments) : ControllerBase
         [FromBody] UpdatePaymentStatusRequest request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var updated = await payments.UpdateStatusAsync(id, request, cancellationToken);
-            return Ok(updated);
-        }
-        catch (InvalidOperationException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var updated = await payments.UpdateStatusAsync(id, request, cancellationToken);
+        return Ok(updated);
     }
 }

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Practice.Api.Dtos;
 using Practice.Api.Services;
 
@@ -32,14 +31,7 @@ public class PolicyholdersController(IPolicyholderService policyholders) : Contr
             || string.IsNullOrWhiteSpace(request.PolicyNumber))
             return BadRequest("Name, Email, and PolicyNumber are required.");
 
-        try
-        {
-            var created = await policyholders.CreateAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
-        }
-        catch (DbUpdateException)
-        {
-            return Conflict("A policyholder with this email may already exist.");
-        }
+        var created = await policyholders.CreateAsync(request, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 }

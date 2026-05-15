@@ -2882,11 +2882,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj",
+      "projectUniqueName": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj",
       "projectName": "Practice.Api",
-      "projectPath": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj",
+      "projectPath": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj",
       "packagesPath": "C:\\Users\\Owner\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\obj\\",
+      "outputPath": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Owner\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -2957,7 +2957,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.204/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

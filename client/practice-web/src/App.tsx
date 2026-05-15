@@ -11,6 +11,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
+    await Promise.resolve()
     setLoading(true)
     setError(null)
     try {
@@ -28,7 +29,10 @@ export default function App() {
   }, [filterId])
 
   useEffect(() => {
-    void load()
+    const id = window.setTimeout(() => {
+      void load()
+    }, 0)
+    return () => window.clearTimeout(id)
   }, [load])
 
   return (

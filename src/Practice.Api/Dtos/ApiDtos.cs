@@ -18,3 +18,5 @@ public record PaymentDto(
 public record CreatePaymentRequest(Guid PolicyholderId, decimal Amount, string? Note);
 
 public record UpdatePaymentStatusRequest(PaymentStatus Status);
+
+public record StatisticsSummaryDto(int PolicyholderCount, int PaymentCount);

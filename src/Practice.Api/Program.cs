@@ -1,6 +1,8 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
+using Practice.Api;
 using Practice.Api.Data;
+using Practice.Api.Options;
 using Practice.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,19 +13,33 @@ builder.Services.AddControllers()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+builder.Services.Configure<PaymentLimitsOptions>(
+    builder.Configuration.GetSection(PaymentLimitsOptions.SectionName));
+
 var connectionString = builder.Configuration.GetConnectionString("Default") ?? "Data Source=practice.db";
-if (builder.Environment.EnvironmentName == "Testing")
+var isTesting = builder.Environment.EnvironmentName == "Testing";
+
+builder.Services.AddSingleton<DemoSaveChangesInterceptor>();
+
+void ConfigurePracticeDbContext(IServiceProvider serviceProvider, DbContextOptionsBuilder options)
 {
-    builder.Services.AddDbContext<PracticeDbContext>(options =>
-        options.UseInMemoryDatabase(Guid.NewGuid().ToString()));
+    if (isTesting)
+        options.UseInMemoryDatabase("PracticeTests");
+    else
+        options.UseSqlite(connectionString);
+
+    options.AddInterceptors(serviceProvider.GetRequiredService<DemoSaveChangesInterceptor>());
 }
-else
-{
-    builder.Services.AddDbContext<PracticeDbContext>(options => options.UseSqlite(connectionString));
-}
+
+builder.Services.AddDbContext<PracticeDbContext>(ConfigurePracticeDbContext);
+builder.Services.AddDbContextFactory<PracticeDbContext>(ConfigurePracticeDbContext);
 
 builder.Services.AddScoped<IPolicyholderService, PolicyholderService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
+builder.Services.AddScoped<IAppStatisticsService, AppStatisticsService>();
 
 builder.Services.AddCors(o =>
 {
@@ -43,6 +59,7 @@ if (app.Environment.IsDevelopment())
     app.UseCors("DevCors");
 }
 
+app.UseExceptionHandler();
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();

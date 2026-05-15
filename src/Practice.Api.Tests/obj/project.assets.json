@@ -3600,11 +3600,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api.Tests\\Practice.Api.Tests.csproj",
+      "projectUniqueName": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api.Tests\\Practice.Api.Tests.csproj",
       "projectName": "Practice.Api.Tests",
-      "projectPath": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api.Tests\\Practice.Api.Tests.csproj",
+      "projectPath": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api.Tests\\Practice.Api.Tests.csproj",
       "packagesPath": "C:\\Users\\Owner\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api.Tests\\obj\\",
+      "outputPath": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api.Tests\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Owner\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -3619,8 +3619,8 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj": {
-              "projectPath": "C:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj"
+            "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj": {
+              "projectPath": "c:\\Users\\Owner\\Coding\\ePayPolicy\\src\\Practice.Api\\Practice.Api.csproj"
             }
           }
         }
@@ -3682,7 +3682,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.204/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

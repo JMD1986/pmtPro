@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Practice.Api.Dtos;
 
 namespace Practice.Api.Tests;
 
@@ -31,5 +32,16 @@ public class PaymentsApiIntegrationTests : IClassFixture<ApiWebApplicationFactor
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         var list = await res.Content.ReadFromJsonAsync<JsonElement>();
         Assert.Equal(JsonValueKind.Array, list.ValueKind);
+    }
+
+    [Fact]
+    public async Task Get_statistics_summary_returns_counts_from_seeded_data()
+    {
+        var res = await _client.GetAsync("/api/statistics/summary");
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
+        var summary = await res.Content.ReadFromJsonAsync<StatisticsSummaryDto>();
+        Assert.NotNull(summary);
+        Assert.True(summary.PolicyholderCount >= 1);
+        Assert.True(summary.PaymentCount >= 1);
     }
 }

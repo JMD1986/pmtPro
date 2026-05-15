@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+*.db
+*.db-shm
+*.db-wal
+client/practice-web/node_modules/
+client/practice-web/dist/

@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Practice.Api.Data;
 using Practice.Api.Dtos;
 using Practice.Api.Entities;
+using Practice.Api.Options;
 
 namespace Practice.Api.Services;
 
@@ -18,9 +20,9 @@ public interface IPaymentService
     Task<PaymentDto> UpdateStatusAsync(Guid id, UpdatePaymentStatusRequest request, CancellationToken cancellationToken = default);
 }
 
-public class PaymentService(PracticeDbContext db) : IPaymentService
+public class PaymentService(PracticeDbContext db, IOptions<PaymentLimitsOptions> paymentLimits) : IPaymentService
 {
-    public const decimal MaxPaymentAmount = 100_000m;
+    private decimal MaxPaymentAmount => paymentLimits.Value.MaxPaymentAmount;
 
     public async Task<IReadOnlyList<PaymentDto>> GetFilteredAsync(
         Guid? policyholderId,

@@ -2,12 +2,22 @@ using Microsoft.EntityFrameworkCore;
 using Practice.Api.Data;
 using Practice.Api.Dtos;
 using Practice.Api.Entities;
+using Practice.Api.Options;
 using Practice.Api.Services;
 
 namespace Practice.Api.Tests;
 
 public class PaymentServiceTests
 {
+    private static PaymentService CreateSut(PracticeDbContext db, decimal? maxPaymentAmount = null)
+    {
+        var limits = new PaymentLimitsOptions
+        {
+            MaxPaymentAmount = maxPaymentAmount ?? PaymentLimitsOptions.DefaultMaxPaymentAmount,
+        };
+        return new PaymentService(db, Microsoft.Extensions.Options.Options.Create(limits));
+    }
+
     private static PracticeDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<PracticeDbContext>()
@@ -26,7 +36,7 @@ public class PaymentServiceTests
         db.Policyholders.Add(ph);
         await db.SaveChangesAsync();
 
-        var sut = new PaymentService(db);
+        var sut = CreateSut(db);
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
             sut.CreateAsync(new CreatePaymentRequest(ph.Id, 0, null), default));
     }
@@ -39,16 +49,16 @@ public class PaymentServiceTests
         db.Policyholders.Add(ph);
         await db.SaveChangesAsync();
 
-        var sut = new PaymentService(db);
+        var sut = CreateSut(db);
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() =>
-            sut.CreateAsync(new CreatePaymentRequest(ph.Id, PaymentService.MaxPaymentAmount + 1, null), default));
+            sut.CreateAsync(new CreatePaymentRequest(ph.Id, PaymentLimitsOptions.DefaultMaxPaymentAmount + 1, null), default));
     }
 
     [Fact]
     public async Task CreateAsync_rejects_unknown_policyholder()
     {
         await using var db = CreateContext();
-        var sut = new PaymentService(db);
+        var sut = CreateSut(db);
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             sut.CreateAsync(new CreatePaymentRequest(Guid.NewGuid(), 10, null), default));
     }
@@ -61,7 +71,7 @@ public class PaymentServiceTests
         db.Policyholders.Add(ph);
         await db.SaveChangesAsync();
 
-        var sut = new PaymentService(db);
+        var sut = CreateSut(db);
         var dto = await sut.CreateAsync(new CreatePaymentRequest(ph.Id, 42.5m, "note"), default);
 
         Assert.Equal(PaymentStatus.Pending, dto.Status);
@@ -86,7 +96,7 @@ public class PaymentServiceTests
         db.Payments.Add(pay);
         await db.SaveChangesAsync();
 
-        var sut = new PaymentService(db);
+        var sut = CreateSut(db);
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             sut.UpdateStatusAsync(pay.Id, new UpdatePaymentStatusRequest(PaymentStatus.Pending), default));
     }
@@ -108,7 +118,7 @@ public class PaymentServiceTests
         db.Payments.Add(pay);
         await db.SaveChangesAsync();
 
-        var sut = new PaymentService(db);
+        var sut = CreateSut(db);
         var dto = await sut.UpdateStatusAsync(pay.Id, new UpdatePaymentStatusRequest(PaymentStatus.Completed), default);
 
         Assert.Equal(PaymentStatus.Completed, dto.Status);
